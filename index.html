@@ -1,4 +1,18 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#17191b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weld Settings">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Weld Settings</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -109,8 +123,14 @@ a.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;
 #a2hs-box li{margin-bottom:6px}
 #a2hs-box .a2hs-tip{background:var(--wbg);color:var(--wink);border-left:4px solid var(--acc);border-radius:2px;padding:10px 12px;font-size:14px;margin:8px 0}
 #a2hs-close{display:block;width:100%;margin:14px 0 10px;padding:12px;border:none;border-radius:2px;background:var(--pri);color:var(--pri-ink);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+a.shop{display:inline-block;margin-top:4px;font-weight:700;font-size:14px}
+#guide-list dt{font:700 17px/1.3 Barlow,system-ui,sans-serif;color:var(--ink)}
+#guide-list dd{font-weight:400}
 .foot{color:var(--mut);font-size:14px;margin-top:20px}
+.copy{color:var(--mut);opacity:.6;font-size:12px;text-align:center;margin:16px 0 0}
 </style>
+</head>
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0"/><path d="M12 17l5-6"/><path d="M3 21h18"/><path d="M5.6 11.6l1.5 1M12 7.5V9M18.4 11.6l-1.5 1"/><circle cx="12" cy="17" r="1.5"/></symbol>
 <symbol id="i-machine" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13"/><path d="M8 7V4h8v3"/><circle cx="9" cy="13.5" r="2.5"/><circle cx="16" cy="12" r="1"/><circle cx="16" cy="16" r="1"/></symbol>
@@ -216,6 +236,7 @@ a.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;
 <p class="lead">Extra tools and links.</p>
 <ul class="menu">
 <li><a href="#recs"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><div><b>Recommendations</b><span>Gear and supplies worth buying</span></div><span class="chev" aria-hidden="true">›</span></a></li>
+<li><a href="#guide"><svg class="ic" aria-hidden="true"><use href="#i-spool"/></svg><div><b>Consumables guide</b><span>Rods, wire, gas and parts, and what each is for</span></div><span class="chev" aria-hidden="true">›</span></a></li>
 <li><a href="#export"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg><div><b>Export and import</b><span>Back up or restore equipment and consumables</span></div><span class="chev" aria-hidden="true">›</span></a></li>
 </ul>
 </section>
@@ -225,6 +246,14 @@ a.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;
 <p class="lead">Gear and supplies I'd point you to. Each one opens its Amazon page so you can check the current price.</p>
 <div id="recs-list"></div>
 <p class="disc" id="recs-disc" hidden></p>
+</section>
+
+<section id="v-guide" hidden>
+<a class="back" href="#more">‹ More</a>
+<p class="lead">What the common welding consumables are and what each is used for. Tap a category to narrow the list.</p>
+<div class="chips" id="guide-chips" style="margin-bottom:12px"></div>
+<div id="guide-list"></div>
+<p class="disc" id="guide-disc" hidden></p>
 </section>
 
 <section id="v-export" hidden>
@@ -309,6 +338,7 @@ a.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;
 </script>
 <!-- /Add to Home Screen helper -->
 <p class="foot" id="sync">Saved in this browser.</p>
+<p class="copy">© 2026 Dwayne Harris · Created by Dwayne Harris</p>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -969,13 +999,93 @@ function renderRecs(){
  const d=$("#recs-disc");d.textContent=DISC;d.hidden=!DISC;
 }
 
+/* ---------- consumables guide ---------- */
+/* Each item: n = name, u = what it is used for, q = Amazon search words */
+const GUIDE=[
+{id:"stick",t:"Stick electrodes",ic:"plug",intro:"Rods for stick (SMAW) welding. The four-digit number tells you the strength and the coating, which decides the polarity and the job.",items:[
+ {n:"E6010",u:"Deep penetration and a digging arc. Pipe root passes and dirty, rusty or painted steel. DC electrode-positive only, so it will not run on AC machines.",q:"E6010 welding rods 1/8"},
+ {n:"E6011",u:"Like E6010 but runs on AC or DC. Good on rusty, dirty or painted steel and for farm and repair work. Works in all positions.",q:"E6011 welding rods 1/8"},
+ {n:"E6013",u:"Easy arc, smooth bead and light penetration. Thin to medium clean mild steel, sheet metal, hobby and light fabrication. AC or DC.",q:"E6013 welding rods 1/8"},
+ {n:"E7018",u:"Low-hydrogen rod for strong, tough welds. Structural steel, thick plate and code work. Keep the rods dry, since damp rods cause weak, porous welds. Smoothest on DC.",q:"E7018 welding rods 1/8"},
+ {n:"E308L-16",u:"Stainless steel rod for welding 304 stainless to itself.",q:"E308L-16 stainless welding rods"},
+ {n:"E309L-16",u:"Joins stainless steel to carbon steel, or other dissimilar metals.",q:"E309L-16 stainless welding rods"},
+ {n:"ENi-CI",u:"Nickel rod for repairing cast iron. Preheat and let it cool slowly.",q:"ENiCI cast iron welding rods"}
+]},
+{id:"mig",t:"MIG and flux-core wire",ic:"spool",intro:"Wire is fed from a spool by the machine. Pick the wire for the metal, then match the wire diameter to your contact tip and drive roll.",items:[
+ {n:"ER70S-6",u:"The all-round solid steel wire. Extra deoxidizers handle mill scale and light rust. Use with 75/25 argon-CO2 or 100% CO2 gas.",q:"ER70S-6 MIG wire .035"},
+ {n:"ER70S-3",u:"Solid steel wire for clean metal. A smoother bead than ER70S-6 when the steel is clean and bright.",q:"ER70S-3 MIG wire .035"},
+ {n:"E71T-11 (gasless)",u:"Self-shielded flux-core wire. No gas bottle needed, and it works outdoors in wind. More spatter and smoke. Runs on DC electrode-negative.",q:"E71T-11 flux core wire .035"},
+ {n:"E71T-1 (gas-shielded flux-core)",u:"Faster, hotter flux-core wire for thicker steel and flat or horizontal welds. Needs shielding gas and runs on DC electrode-positive.",q:"E71T-1 gas shielded flux core wire"},
+ {n:"ER4043 aluminum",u:"Aluminum wire that flows well and resists cracking. Good for general aluminum work and castings. Needs a spool gun or push-pull gun and 100% argon.",q:"ER4043 aluminum MIG wire"},
+ {n:"ER5356 aluminum",u:"Stronger aluminum wire for marine and structural work, and it keeps its color after anodizing. Needs a spool gun or push-pull gun and 100% argon.",q:"ER5356 aluminum MIG wire"},
+ {n:"ER308L stainless",u:"MIG wire for 304 stainless steel. Use a stainless gas mix, not 75/25.",q:"ER308L stainless MIG wire"},
+ {n:"Wire diameter",u:".023 to .025 for thin sheet. .030 for light work. .035 is the common choice for most hobby and shop work. .045 for thick plate at higher amps.",q:"MIG welding wire .035 11 lb"}
+]},
+{id:"tig",t:"TIG filler rods",ic:"layers",intro:"Straight rods, usually 36 in long, that you feed into the puddle by hand. Match the rod to the base metal.",items:[
+ {n:"ER70S-2",u:"Mild steel TIG rod that tolerates a little rust or oil. A good all-round steel choice.",q:"ER70S-2 TIG rod 3/32"},
+ {n:"ER80S-D2",u:"Higher-strength steel rod, often used on chromoly tubing such as 4130 and on stronger steels.",q:"ER80S-D2 TIG rod 3/32"},
+ {n:"ER4043",u:"Aluminum filler that flows well and is easy to use. Good for general aluminum and castings.",q:"ER4043 aluminum TIG rod"},
+ {n:"ER5356",u:"Stronger aluminum filler for marine and structural jobs. Better color match after anodizing.",q:"ER5356 aluminum TIG rod"},
+ {n:"ER308L",u:"Stainless filler for 304 stainless steel.",q:"ER308L TIG rod stainless"},
+ {n:"ER316L",u:"Stainless filler for 316 stainless, which resists salt water and chemicals better than 304.",q:"ER316L TIG rod stainless"},
+ {n:"ERCuSi-A silicon bronze",u:"Low-heat joining and brazing of thin steel, galvanized and auto body panels.",q:"ERCuSi-A silicon bronze TIG rod"}
+]},
+{id:"tungsten",t:"TIG tungsten",ic:"gauge",intro:"The non-consumable electrode in the TIG torch. Size it to your amps, and grind it lengthwise to a point for DC.",items:[
+ {n:"2% lanthanated (blue)",u:"The all-purpose pick. Easy starts and a stable arc on both AC and DC.",q:"2% lanthanated tungsten 3/32"},
+ {n:"2% ceriated (gray)",u:"Easy starts at low amps, so it suits thin metal and DC work.",q:"2% ceriated tungsten 3/32"},
+ {n:"2% thoriated (red)",u:"Strong DC arc on steel and stainless. It is slightly radioactive, so grind it with dust control, and many shops use lanthanated instead.",q:"2% thoriated tungsten 3/32"},
+ {n:"Pure (green) and zirconiated (white)",u:"Made for AC aluminum. They form a ball tip. Pure is mostly for older machines.",q:"zirconiated tungsten 3/32"},
+ {n:"Diameter",u:"1/16 in for thin metal and low amps. 3/32 in for most work. 1/8 in for high amps.",q:"tungsten electrodes assorted TIG"}
+]},
+{id:"gas",t:"Shielding gas",ic:"warn",intro:"Gas keeps air away from the puddle. The wrong gas gives porosity, a rough bead or poor penetration.",items:[
+ {n:"75% argon / 25% CO2 (C25)",u:"The standard MIG gas for mild steel. Smooth arc and low spatter.",q:"C25 welding gas cylinder"},
+ {n:"100% CO2",u:"Cheaper and penetrates deeper, but spatters more. Fine for thicker steel and some flux-core wire.",q:"CO2 welding gas cylinder"},
+ {n:"98% argon / 2% CO2 or tri-mix",u:"Used for MIG on stainless steel.",q:"98/2 argon CO2 welding gas"},
+ {n:"100% argon",u:"TIG welding on all metals and MIG on aluminum.",q:"argon welding gas cylinder"}
+]},
+{id:"migparts",t:"MIG gun parts",ic:"machine",intro:"These wear out. Keep spares on hand.",items:[
+ {n:"Contact tips",u:"Carry current to the wire. Match the tip to the wire diameter. Replace when the hole wears oval or the wire sticks.",q:"MIG contact tips .035"},
+ {n:"Nozzles",u:"Direct the shielding gas around the arc. Clean out spatter or replace when clogged.",q:"MIG gun nozzle"},
+ {n:"Liners",u:"Guide the wire through the gun cable. Steel liner for steel wire, and a Teflon or nylon liner for aluminum.",q:"MIG gun liner .035"},
+ {n:"Drive rolls",u:"Push the wire. V-groove for solid steel, knurled for flux-core, U-groove for aluminum.",q:"MIG drive roll .035"},
+ {n:"Anti-spatter spray or gel",u:"Keeps spatter from sticking to the nozzle and tip.",q:"MIG anti spatter nozzle gel"}
+]},
+{id:"tigparts",t:"TIG torch parts",ic:"wrench",intro:"Size these to your tungsten and torch.",items:[
+ {n:"Collets and collet bodies",u:"Grip the tungsten. Match the collet to the tungsten diameter.",q:"TIG collet collet body kit"},
+ {n:"Gas lens",u:"Smooths gas flow for better coverage and a longer tungsten stick-out. Helpful in tight corners.",q:"TIG gas lens kit"},
+ {n:"Ceramic cups",u:"Hold the shielding gas around the arc. Size 7 is common, and larger cups give more coverage.",q:"TIG ceramic cups gas lens"},
+ {n:"Back caps",u:"Seal the back of the torch. Short caps for tight spots, long caps for longer tungsten.",q:"TIG torch back caps"}
+]},
+{id:"plasma",t:"Plasma cutter consumables",ic:"layers",intro:"Parts at the torch head that wear with every cut. Use the ones made for your torch and amperage.",items:[
+ {n:"Electrode",u:"Starts the arc. Replace when the center is pitted or worn about 1/16 in deep.",q:"plasma cutter electrodes consumables"},
+ {n:"Tip (nozzle)",u:"Shapes the cutting arc. Replace when the hole is oval or cut quality drops.",q:"plasma cutter tips nozzles"},
+ {n:"Swirl ring and shield cup",u:"Spin the gas and protect the torch from molten metal. Replace if cracked or damaged.",q:"plasma cutter shield cup swirl ring"},
+ {n:"Fine-cut tips",u:"Smaller tips for thin metal at lower amps, with a narrower kerf and cleaner edges.",q:"plasma cutter fine cut consumables"}
+]},
+{id:"prep",t:"Prep and cleanup",ic:"joint",intro:"Clean metal makes better welds, and welds need cleanup afterward.",items:[
+ {n:"Flap discs and grinding wheels",u:"Remove mill scale, rust and paint before welding. Blend and smooth welds afterward.",q:"4-1/2 flap disc 60 grit"},
+ {n:"Wire brush and wire wheel",u:"Clean the joint and remove slag after stick welding.",q:"welding wire brush wheel"},
+ {n:"Chipping hammer",u:"Knocks slag off stick welds.",q:"welding chipping hammer"},
+ {n:"Cut-off wheels",u:"Cut rod, angle iron and tubing with an angle grinder.",q:"4-1/2 cut off wheels metal"},
+ {n:"Welding magnets and clamps",u:"Hold work in place at the right angle while you tack.",q:"welding magnets clamps"}
+]}
+];
+let guideCat="all";
+function renderGuide(){
+ const ch=$("#guide-chips");
+ ch.innerHTML=[["all","All"]].concat(GUIDE.map(g=>[g.id,g.t])).map(([k,l])=>`<button type="button" data-g="${esc(k)}" aria-pressed="${k===guideCat}">${esc(l)}</button>`).join("");
+ $("#guide-list").innerHTML=GUIDE.filter(g=>guideCat==="all"||g.id===guideCat).map(g=>`<div class="card"><h2>${ic(g.ic)}${esc(g.t)}</h2><p class="hint" style="margin:0 0 8px">${esc(g.intro)}</p><dl>${g.items.map(i=>`<div><dt>${esc(i.n)}</dt><dd>${esc(i.u)}<br><a class="shop" href="${esc(amz(i.q))}" target="_blank" rel="sponsored noopener" aria-label="${esc("Shop "+i.n+" on Amazon")}">Shop on Amazon ›</a></dd></div>`).join("")}</dl></div>`).join("");
+ const d=$("#guide-disc");d.textContent=DISC;d.hidden=!DISC;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("#guide-chips button");if(b){guideCat=b.dataset.g;renderGuide()}});
+
 /* ---------- pages on the URL hash ---------- */
-const VIEWS=["welds","gear","supplies","more","recs","export"],TABOF={recs:"more",export:"more"};let routed=false;
+const VIEWS=["welds","gear","supplies","more","recs","guide","export"],TABOF={recs:"more",guide:"more",export:"more"};let routed=false;
 function route(){
  const h=location.hash.slice(1),v=VIEWS.indexOf(h)>=0?h:"welds";
  VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+(TABOF[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- if(v==="export")renderExport();if(v==="recs")renderRecs();if(routed)window.scrollTo(0,0);routed=true;
+ if(v==="export")renderExport();if(v==="recs")renderRecs();if(v==="guide")renderGuide();if(routed)window.scrollTo(0,0);routed=true;
 }
 addEventListener("hashchange",route);
 
@@ -1009,4 +1119,5 @@ addEventListener("hashchange",route);
 })();
 </script>
 
-</body></html>
+</body>
+</html>
